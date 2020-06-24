@@ -8,17 +8,23 @@ La presentación de resultados de forma concisa y clara de un conjunto de datos,
 ![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/edad.png)
 
 ### Análisis Ingreso Laboral
+Para  este análisis podemos darnos cuenta que no podemos usar el método  **.groupBy**, porque  las personas ingresan diferten datos  en su ingreso laboral,al realizar la operación constatamos lo antes mecionado, y obtemos el siguiente resultado:
+```scala 
+data.select("ingreso_laboral").distinct().count()
+```
+~~~
+res0: Long = 3986
+~~~
 
-```java 
+Entonces lo que hacemos es agruparpor rangos:
+
+```scala 
 data.withColumn("range", when($"ingreso_laboral" >  0 and $"ingreso_laboral" <= 400, lit("1-400 Ingreso menor al salario básico"))
                 .otherwise(when($"ingreso_laboral" > 400 and $"ingreso_laboral" <= 1000, lit("Ingreso entre  $400 y $1000"))
                         .otherwise(when($"ingreso_laboral" > 1000 and $"ingreso_laboral" <= 2000, lit("Ingreso mayor a $2000"))
                 )   ) ).groupBy("range").count().orderBy("range").show(false)
 
 ```
-
-
-
 
 Range| Count 
  --| --
