@@ -7,9 +7,10 @@ El objetivo de este análisis es explorar, describir, resumir y visualizar la na
 La presentación de resultados de forma concisa y clara de un conjunto de datos, es el anális  que vamos a realizar en nuestro proyecto, por ejemplo obtener un resultado de cual grupo ocupacional tiene el mayor ingreso laboral.
 ![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/edad.png)
 
-Análisis Ingreso Laboral
+### Análisis Ingreso Laboral
 
-``` data.withColumn("range", when($"ingreso_laboral" >  0 and $"ingreso_laboral" <= 400, lit("1-400 Ingreso menor al salario básico"))
+```java 
+data.withColumn("range", when($"ingreso_laboral" >  0 and $"ingreso_laboral" <= 400, lit("1-400 Ingreso menor al salario básico"))
                 .otherwise(when($"ingreso_laboral" > 400 and $"ingreso_laboral" <= 1000, lit("Ingreso entre  $400 y $1000"))
                         .otherwise(when($"ingreso_laboral" > 1000 and $"ingreso_laboral" <= 2000, lit("Ingreso mayor a $2000"))
                 )   ) ).groupBy("range").count().orderBy("range").show(false)
