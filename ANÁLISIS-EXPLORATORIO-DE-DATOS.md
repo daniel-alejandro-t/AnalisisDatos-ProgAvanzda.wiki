@@ -25,6 +25,7 @@ data.withColumn("range", when($"ingreso_laboral" >  0 and $"ingreso_laboral" <= 
                 )   ) ).groupBy("range").count().orderBy("range").show(false)
 
 ```
+Y mostramos nuestro rsultado en la siguiente tabla
 
 Range| Count 
  --| --
