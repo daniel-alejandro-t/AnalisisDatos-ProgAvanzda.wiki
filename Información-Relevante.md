@@ -96,4 +96,4 @@ Bibliografía :
 
 2. PowerData, G., 2020. Big Data: ¿En Qué Consiste? Su Importancia, Desafíos Y Gobernabilidad. [online] Powerdata.es. Available at: <https://www.powerdata.es/big-data> [Accessed 17 July 2020]. 
 
-3. 
+3. Catalyst, Riaza, 2020,Optimizador Catalyst de Spark SQL| ¿Que es Catalyst? [online] Bigeek.com Available at: <https://blog.bi-geek.com/spark-sql-optimizador-catalyst/> [Accessed 17 July 2020]. 
