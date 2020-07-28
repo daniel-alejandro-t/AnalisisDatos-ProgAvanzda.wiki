@@ -133,7 +133,9 @@ Resultado de la funcion denomina nivelInstruccion2
 ```scala
 nivelInstruccion2("10 - Post-grado",2019)
 ```
-|nivel_de_instruccion|Hombres|Mujeres|SueldoPromedioHombres|SueldoPromedioMujeres|SueldoMaxHombres|SueldoMaxMujeres|
+ nivel_de_instruccion | Hombres | Mujeres | SueldoPromedioHombres | SueldoPromedioMujeres | SueldoMaxHombres | SueldoMaxMujeres 
 
---                   |--     |--     |--                   |--                   |--              |--               
-|     10 - Post-grado|  48.82|  51.18|             1,805.20|             1,485.12|           20000|           25300|
+ ---| ---| ---| ---| ---| ---| ---  
+ 10 - Post-grado | 48.82 | 51.18 | 1,805.20 | 1,485.12 | 20000 | 25300 
+
+
