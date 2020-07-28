@@ -73,6 +73,7 @@ val data3=data2.withColumn("provincia", when($"provincia" ===  1 , lit("Azuay"))
 .otherwise(when($"provincia" === 24, lit("Santa  Elena"))
 )   ))  )))))))))))))))))))))
 ```
+## Anàlisis respecto de una variable
 ### Análisis Ingreso Laboral
 Para  este análisis podemos darnos cuenta que no podemos usar el método  **.groupBy**, porque  las personas ingresan diferten datos  en su ingreso laboral,al realizar la operación constatamos lo antes mecionado, y obtemos el siguiente resultado:
 ```scala 
@@ -107,6 +108,7 @@ Range| Porcentaje
 ### Resultados por Zeppelin
 ![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/procentaje.png)
 
+## Anàlisis Multivariado
 ### Funciónes 
 ```scala
 def nivelInstruccion2(nInstrc:String, anio:Int)={
@@ -133,9 +135,8 @@ Resultado de la funcion denomina nivelInstruccion2
 ```scala
 nivelInstruccion2("10 - Post-grado",2019)
 ```
- nivel_de_instruccion | Hombres | Mujeres | SueldoPromedioHombres | SueldoPromedioMujeres | SueldoMaxHombres | SueldoMaxMujeres 
-
- ---| ---| ---| ---| ---| ---| ---  
- 10 - Post-grado | 48.82 | 51.18 | 1,805.20 | 1,485.12 | 20000 | 25300 
+nivel_de_instruccion | Hombres | Mujeres | SueldoPromedioHombres | SueldoPromedioMujeres | SueldoMaxHombres | SueldoMaxMujeres 
+--| --| --| --| --| --| --  
+10 - Post-grado | 48.82 | 51.18 | 1,805.20 | 1,485.12 | 20000 | 25300 
 
 
