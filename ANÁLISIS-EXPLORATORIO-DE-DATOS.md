@@ -12,6 +12,67 @@ El objetivo de este análisis es explorar, describir, resumir y visualizar la na
 * Edad._ especifica el tiempo de vida del encuestado
 * Ingreso laboral._ dato del tipo decimal, como su nombre lo dice es el dinero que tiene a cambio de su trabajo
 
+### Esquema para tratar los datos 
+```scala
+val dataSchema = StructType(
+    Array(
+        StructField("id_persona", DecimalType(26, 0), true), 
+        StructField("anio", IntegerType, true), 
+        StructField("mes", IntegerType, true), 
+        StructField("provincia", IntegerType, true), 
+        StructField("canton", IntegerType, true), 
+        StructField("area", StringType, true), 
+        StructField("genero", StringType, true), 
+        StructField("edad", IntegerType, true), 
+        StructField("estado_civil", StringType, true), 
+        StructField("nivel_de_instruccion", StringType, true), 
+        StructField("etnia", StringType, true), 
+        StructField("ingreso_laboral", IntegerType, true), 
+        StructField("condicion_actividad", StringType, true), 
+        StructField("sectorizacion", StringType, true), 
+        StructField("grupo_ocupacion", StringType, true), 
+        StructField("rama_actividad", StringType, true), 
+        StructField("factor_expansion", DoubleType, true)
+    ))
+  ``` 
+### Lectura  de Archivo csv
+
+```scala
+val df = spark.read.option("myDataSchema","true").option("header","true").option("delimiter","\t").csv("/home/david/Datos_ENEMDU_PEA_v2.csv")
+``` 
+Eliminación de columnas innecesarias
+
+```scala
+val data2 = df.drop("id_persona")
+``` 
+Cambio de nombre por id de la provincia
+```scala
+val data3=data2.withColumn("provincia", when($"provincia" ===  1 , lit("Azuay"))
+                .otherwise(when($"provincia" ===  2 , lit("Bovilar"))
+                        .otherwise(when($"provincia" === 3, lit("Caniar"))
+                        .otherwise(when($"provincia" === 4, lit("Carchi"))
+                        .otherwise(when($"provincia" === 5, lit("Cotopaxi"))
+.otherwise(when($"provincia" === 6, lit("Chimborazo"))
+.otherwise(when($"provincia" === 7, lit("El Oro"))
+.otherwise(when($"provincia" === 8, lit("Esmeraldas"))
+.otherwise(when($"provincia" === 9, lit("Guayas"))
+.otherwise(when($"provincia" === 10, lit("Imbabura"))
+.otherwise(when($"provincia" === 11, lit("Loja"))
+.otherwise(when($"provincia" === 12, lit("Los Rios"))
+.otherwise(when($"provincia" === 13, lit("Manabi"))
+.otherwise(when($"provincia" === 14, lit("Morona Santiago"))
+.otherwise(when($"provincia" === 15, lit("Napo"))
+.otherwise(when($"provincia" === 16, lit("Pastaza"))
+.otherwise(when($"provincia" === 17, lit("Pichincha"))
+.otherwise(when($"provincia" === 18, lit("Tungurahua"))
+.otherwise(when($"provincia" === 19, lit("Zamora Chinchipe"))
+.otherwise(when($"provincia" === 20, lit("Galapagos"))
+.otherwise(when($"provincia" === 21, lit("Sucumbios"))
+.otherwise(when($"provincia" === 22, lit("Orellana"))
+.otherwise(when($"provincia" === 23, lit("Santo Domingo de los Tsachilas"))
+.otherwise(when($"provincia" === 24, lit("Santa  Elena"))
+)   ))  )))))))))))))))))))))
+```
 ### Análisis Ingreso Laboral
 Para  este análisis podemos darnos cuenta que no podemos usar el método  **.groupBy**, porque  las personas ingresan diferten datos  en su ingreso laboral,al realizar la operación constatamos lo antes mecionado, y obtemos el siguiente resultado:
 ```scala 
@@ -45,3 +106,4 @@ Range| Porcentaje
 
 ### Resultados por Zeppelin
 ![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/procentaje.png)
+
