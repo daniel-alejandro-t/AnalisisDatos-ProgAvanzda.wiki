@@ -107,3 +107,33 @@ Range| Porcentaje
 ### Resultados por Zeppelin
 ![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/procentaje.png)
 
+### Funciónes 
+```scala
+def nivelInstruccion2(nInstrc:String, anio:Int)={
+    
+    val aux = pro.select("nivel_de_instruccion","ingreso_laboral","anio","genero").filter($"nivel_de_instruccion"  === nInstrc && $"anio" ===anio).groupBy("nivel_de_instruccion","genero")
+        .agg(count('nivel_de_instruccion).as("count"), avg('ingreso_laboral),  max('ingreso_laboral))
+        
+    val total = pro.filter($"nivel_de_instruccion" === nInstrc && $"anio" ===anio).count()
+    
+    val hom = aux.filter('genero === "1 - Hombre").drop('genero).select($"nivel_de_instruccion",$"avg(ingreso_laboral)",$"max(ingreso_laboral)",$"count".cast("Double")/total *100)
+    val hom2 = hom.withColumnRenamed(hom.schema.last.name,"Hombres").withColumn("Hombres", format_number('Hombres, 2) ).withColumnRenamed("avg(ingreso_laboral)","SueldoPromedioHombres")
+                .withColumn("SueldoPromedioHombres", format_number('SueldoPromedioHombres, 2) )
+                .withColumnRenamed("max(ingreso_laboral)","SueldoMaxHombres")
+    
+    val muj = aux.filter('genero =!= "1 - Hombre").drop('genero).select($"nivel_de_instruccion",$"avg(ingreso_laboral)",$"max(ingreso_laboral)",$"count".cast("Double")/total *100)
+    val muj2 = muj.withColumnRenamed(muj.schema.last.name,"Mujeres").withColumn("Mujeres", format_number('Mujeres, 2) ).withColumnRenamed("avg(ingreso_laboral)","SueldoPromedioMujeres")
+                .withColumn("SueldoPromedioMujeres", format_number('SueldoPromedioMujeres, 2) )
+                .withColumnRenamed("max(ingreso_laboral)","SueldoMaxMujeres")
+    
+    hom2.join( muj2 , "nivel_de_instruccion").select($"nivel_de_instruccion",$"Hombres" ,$"Mujeres" ,$"SueldoPromedioHombres" ,$"SueldoPromedioMujeres" ,$"SueldoMaxHombres" ,$"SueldoMaxMujeres").show     
+}  
+```
+Resultado de la funcion denomina nivelInstruccion2
+```scala
+nivelInstruccion2("10 - Post-grado",2019)
+```
+|nivel_de_instruccion|Hombres|Mujeres|SueldoPromedioHombres|SueldoPromedioMujeres|SueldoMaxHombres|SueldoMaxMujeres|
+
+--|--|--|--|--|--|--|--
+|     10 - Post-grado|  48.82|  51.18|             1,805.20|             1,485.12|           20000|           25300|
