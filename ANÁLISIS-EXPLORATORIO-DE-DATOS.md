@@ -121,6 +121,8 @@ Así podemos responder con una tabla donde presentamos los porcentajes de person
 
 
 ### 2. ¿ Cuál es el procentaje de hombres y mujeres por año de la Provincia de Loja ?
+Con el fin de escoger cualquier provincia y cualquier año creamis la funcion provincia que recibe dos parametros, el nombre de la provincia y el año y devuelve una tabla con el porcentaje hombres y mujeres respecto del año. 
+
 ```scala
 def provincia(provincia:String, anio:Int)={
     val met1 = pro.select("provincia","anio","genero").filter($"provincia"  === provincia && $"anio" ===anio).groupBy("provincia","genero").count()//.show
@@ -142,6 +144,8 @@ def provincia(provincia:String, anio:Int)={
     println(" Análisis del  % género en el año : "+anio+", y provincia de: "+ provincia.toUpperCase)
 }
 ``` 
+Lo especial de esta funcion es que generamos dos **dataframes** h1 y m2 que repredentan hombres y mujeres y luego los unimos mediante la función ***join** obteniendo un solo **dataframe**, entonces lo que hace esta función recibe 2 parametros los cuales sin el dataframe a combinar y la Secuencia con el nombre de la columna que sirve para poder unir en base a una referemcia de conparacion asi de esta manera no es nesecario comparar las columanas provincia de cada dataframe y con esto se evita la redunfancia de columnas con nombre de provincia 
+
 
 provincia("Loja",2015)       
  
