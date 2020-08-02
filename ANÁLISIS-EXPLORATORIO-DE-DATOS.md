@@ -89,9 +89,9 @@ val met1 = pro.select("provincia").groupBy("provincia").count().orderBy(desc("co
 val total = pro.count
 val met2 = met1.select($"provincia",'count.cast("Double")/total *100)
 met2.withColumnRenamed(met2.schema.last.name,"Porcentaje").withColumn("Porcentaje", format_number('Porcentaje, 2)).show(24)
-
-Así podemos responder con una tabla donde presentamos los porcentajes de personas ecuestadas por provincia, siengo la provincia de Guayas  con el mayor porcentaje.
 ```
+Así podemos responder con una tabla donde presentamos los porcentajes de personas ecuestadas por provincia, siengo la provincia de Guayas  con el mayor porcentaje.
+
 | provincia | Porcentaje |
 | --- | ---|
 |Guayas                        |12.01     |
