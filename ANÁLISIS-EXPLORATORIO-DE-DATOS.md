@@ -45,7 +45,8 @@ Eliminación de columnas innecesarias
 ```scala
 val data2 = df.drop("id_persona")
 ``` 
-Cambio de nombre por id de la provincia
+Cambio de nombre por id de la provincia, aquì utilizamos `otherwise(when($"provincia" ===  2 , lit("Bovilar"))` de manera recursiva para cambiar el id de la provicia por su nombre
+
 ```scala
 val data3=data2.withColumn("provincia", when($"provincia" ===  1 , lit("Azuay"))
                 .otherwise(when($"provincia" ===  2 , lit("Bovilar"))
@@ -119,11 +120,70 @@ Así podemos responder con una tabla donde presentamos los porcentajes de person
 |Galapagos                     |0.68      |
 
 
+### 2. ¿ Cuál es el procentaje de hombres y mujeres por año de la Provincia de Loja ?
+```scala
+def provincia(provincia:String, anio:Int)={
+    val met1 = pro.select("provincia","anio","genero").filter($"provincia"  === provincia && $"anio" ===anio).groupBy("provincia","genero").count()//.show
+    val total = pro.filter($"provincia" === provincia && $"anio" ===anio).count()
+    
+    val hombres  = met1.filter('genero === "1 - Hombre")
+    val mujeres =  met1.filter('genero === "2 - Mujer")
+    
+    val h = hombres.select($"provincia",'count.cast("Double")/total *100)
+    val m  =mujeres.select($"provincia",'count.cast("Double")/total *100)  
+    
+    val h1 =  h.withColumnRenamed(h.schema.last.name,"Hombres").withColumn("Hombres", format_number('Hombres, 2))
+    val m1 =  m.withColumnRenamed(m.schema.last.name,"Mujeres").withColumn("Mujeres", format_number('Mujeres, 2))
+    
+    val result = h1.join( m1 ,Seq("provincia") )//.withColumn("porcentaje", format_number($"porcentaje", 3)
+    
+    result.show
+    
+    println(" Análisis del  % género en el año : "+anio+", y provincia de: "+ provincia.toUpperCase)
+}
+``` 
+
+provincia("Loja",2015)       
+ 
+|provincia|Hombres|Mujeres|
+| --- | --- | --- |
+|     Loja|  56.78|  43.22|
+
+ Análisis del  % género en el año : 2015, y provincia de: LOJA
+
+
+provincia("Loja",2016)
+
+|provincia|Hombres|Mujeres|
+| --- | --- | --- |
+|     Loja|  55.16|  44.84|
++---------+-------+-------+
+ Análisis del  % género en el año : 2016, y provincia de: LOJA
+
+
+|provincia|Hombres|Mujeres|
+| --- | --- | --- |
+|     Loja|  55.53|  44.47|
+
+
+ Análisis del  % género en el año : 2017, y provincia de: LOJA
+
+provincia("Pichincha",2018)
+
+|provincia|Hombres|Mujeres|
+| --- | --- | --- |
+|Pichincha|  55.90|  44.10|
+
+
+ Análisis del  % género en el año : 2018, y provincia de: PICHINCHA
+
 
 ### Análisis Ingreso Laboral
+
 Para  este análisis podemos darnos cuenta que no podemos usar el método  **.groupBy**, porque  las personas ingresan diferten datos  en su ingreso laboral,al realizar la operación constatamos lo antes mecionado, y obtemos el siguiente resultado:
 ```scala 
 data.select("ingreso_laboral").distinct().count()
+
 ```
 ~~~
 res0: Long = 3986
