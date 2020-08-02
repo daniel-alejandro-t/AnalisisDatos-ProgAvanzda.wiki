@@ -52,29 +52,30 @@ val data3=data2.withColumn("provincia", when($"provincia" ===  1 , lit("Azuay"))
                         .otherwise(when($"provincia" === 3, lit("Caniar"))
                         .otherwise(when($"provincia" === 4, lit("Carchi"))
                         .otherwise(when($"provincia" === 5, lit("Cotopaxi"))
-.otherwise(when($"provincia" === 6, lit("Chimborazo"))
-.otherwise(when($"provincia" === 7, lit("El Oro"))
-.otherwise(when($"provincia" === 8, lit("Esmeraldas"))
-.otherwise(when($"provincia" === 9, lit("Guayas"))
-.otherwise(when($"provincia" === 10, lit("Imbabura"))
-.otherwise(when($"provincia" === 11, lit("Loja"))
-.otherwise(when($"provincia" === 12, lit("Los Rios"))
-.otherwise(when($"provincia" === 13, lit("Manabi"))
-.otherwise(when($"provincia" === 14, lit("Morona Santiago"))
-.otherwise(when($"provincia" === 15, lit("Napo"))
-.otherwise(when($"provincia" === 16, lit("Pastaza"))
-.otherwise(when($"provincia" === 17, lit("Pichincha"))
-.otherwise(when($"provincia" === 18, lit("Tungurahua"))
-.otherwise(when($"provincia" === 19, lit("Zamora Chinchipe"))
-.otherwise(when($"provincia" === 20, lit("Galapagos"))
-.otherwise(when($"provincia" === 21, lit("Sucumbios"))
-.otherwise(when($"provincia" === 22, lit("Orellana"))
-.otherwise(when($"provincia" === 23, lit("Santo Domingo de los Tsachilas"))
-.otherwise(when($"provincia" === 24, lit("Santa  Elena"))
+                        .otherwise(when($"provincia" === 6, lit("Chimborazo"))
+                        .otherwise(when($"provincia" === 7, lit("El Oro"))
+                        .otherwise(when($"provincia" === 8, lit("Esmeraldas"))
+                        .otherwise(when($"provincia" === 9, lit("Guayas"))
+                        .otherwise(when($"provincia" === 10, lit("Imbabura"))
+                        .otherwise(when($"provincia" === 11, lit("Loja"))
+                        .otherwise(when($"provincia" === 12, lit("Los Rios"))
+                        .otherwise(when($"provincia" === 13, lit("Manabi"))
+                        .otherwise(when($"provincia" === 14, lit("Morona Santiago"))
+                        .otherwise(when($"provincia" === 15, lit("Napo"))
+                        .otherwise(when($"provincia" === 16, lit("Pastaza"))
+                        .otherwise(when($"provincia" === 17, lit("Pichincha"))
+                        .otherwise(when($"provincia" === 18, lit("Tungurahua"))
+                        .otherwise(when($"provincia" === 19, lit("Zamora Chinchipe"))
+                        .otherwise(when($"provincia" === 20, lit("Galapagos"))
+                        .otherwise(when($"provincia" === 21, lit("Sucumbios"))
+                        .otherwise(when($"provincia" === 22, lit("Orellana"))
+                        .otherwise(when($"provincia" === 23, lit("Santo Domingo de los Tsachilas"))
+                        .otherwise(when($"provincia" === 24, lit("Santa  Elena"))
 )   ))  )))))))))))))))))))))
 ```
 ## Anàlisis respecto de una variable
-¿Porcentaje de personas encuentadas por provincia ordenanda de forma decendente?
+####¿Porcentaje de personas encuentadas por provincia ordenanda de forma decendente?
+
 Para responder está pregunta presentamos la siguiente porción de código, donde seleccionamos la  variable provincia y hacemos los calculos nesecarios, y para esto usamos operaciones como: 
 
  1. **schema.last.name** está función nos permite recuperar la ultima columna del _dataframe_ que estamos generando  con el nombre `met1`,
@@ -87,6 +88,8 @@ val met1 = pro.select("provincia").groupBy("provincia").count().orderBy(desc("co
 val total = pro.count
 val met2 = met1.select($"provincia",'count.cast("Double")/total *100)
 met2.withColumnRenamed(met2.schema.last.name,"Porcentaje").withColumn("Porcentaje", format_number('Porcentaje, 2)).show(24)
+
+Así podemos responder con una tabla donde presentamos los porcentajes de personas ecuestadas por provincia, siengo la provincia de Guayas  con el mayor porcentaje.
 ```
 | provincia | Porcentaje |
 | --- | ---|
