@@ -198,6 +198,50 @@ _Solución expresada en una tabla_
 |98|15|43|
 
 
+### 4. ¿ promedio del factor de expansión en la provincia de Loja?
+
+El factor de expansión se interpreta como la cantidad de personas en la población, que representa una persona en la muestra.
+
+Solución:
+```scala
+pro.filter($"provincia" === "Loja").agg(max("factor_expansion"), min("factor_expansion"), avg("factor_expansion"))
+.withColumn("max(factor_expansion)",format_number($"max(factor_expansion)", 2))
+.withColumn("min(factor_expansion)",format_number($"min(factor_expansion)", 2))
+.withColumn("avg(factor_expansion)",format_number($"avg(factor_expansion)", 2))
+.show
+
+```
+
+
+|max(factor_expansion)|min(factor_expansion)|avg(factor_expansion)|
+| ---- | --- | --- |
+|     99.95|   100.01|               249.03|
+
+###  5. ¿Cuántos cantones tiene cada provincia?
+Para responder a está pregunta nos ayudamos en una pequeña función la cual imprime el número de cantones por provincia
+
+```scala 
+def numCantones(canton: String){
+println("el número de cantonces de la provincia de: " +canton+ " ,son: " +pro.select("provincia","canton").groupBy($"provincia",$"canton").count.filter('provincia  === canton).distinct().count() )
+}
+
+val cantones = pro.select("provincia").distinct().collectAsList
+var i= 0
+while(i < 24 ){
+    numCantones(cantones.get(i).toString.substring(1,cantones.get(i).toString.length-1))
+    i= i+1;
+}
+```
+~~~
+el número de cantonces de la provincia de: Manabi ,son: 22
+el número de cantonces de la provincia de: Cotopaxi ,son: 7
+el número de cantonces de la provincia de: Santa  Elena ,son: 3
+el número de cantonces de la provincia de: Pichincha ,son: 8
+el número de cantonces de la provincia de: Bovilar ,son: 7
+~~~
+
+Código: Notebook Una variable
+
 ### Análisis Ingreso Laboral
 
 Para  este análisis podemos darnos cuenta que no podemos usar el método  **.groupBy**, porque  las personas ingresan diferten datos  en su ingreso laboral,al realizar la operación constatamos lo antes mecionado, y obtemos el siguiente resultado:
