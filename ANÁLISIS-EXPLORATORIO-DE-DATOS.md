@@ -74,6 +74,49 @@ val data3=data2.withColumn("provincia", when($"provincia" ===  1 , lit("Azuay"))
 )   ))  )))))))))))))))))))))
 ```
 ## Anàlisis respecto de una variable
+¿Porcentaje de personas encuentadas por provincia ordenanda de forma decendente?
+Para responder está pregunta presentamos la siguiente porción de código, donde seleccionamos la  variable provincia y hacemos los calculos nesecarios, y para esto usamos operaciones como: 
+
+ 1. **schema.last.name** está función nos permite recuperar la ultima columna del _dataframe_ que estamos generando  con el nombre `met1`,
+pero por que utilizo esto, simplemente por que cuando se  realiza `count.cast("Double")/total *100`  ese es el nuevo nombre que toma la columna y cuando utilizamos funciones los valores cambian dependiendo de que variable se selecciona, pero esto lo veremos más a adelante
+
+ 2. **format_number('Porcentaje, 2)** está funcion que recibe dos párametros nos permite dar formato a la columna; es decir, el número de decimales que queremos ver pero no solo verlos ya que si deseamos uardar está información se conservara este formato, adicionalmente vemos `'Porcentaje`, el apostrofe es un azucar sintáctico para selecionar columnas asì como **$** o como **col("Porcentaje")**
+
+```scala
+val met1 = pro.select("provincia").groupBy("provincia").count().orderBy(desc("count"))
+val total = pro.count
+val met2 = met1.select($"provincia",'count.cast("Double")/total *100)
+met2.withColumnRenamed(met2.schema.last.name,"Porcentaje").withColumn("Porcentaje", format_number('Porcentaje, 2)).show(24)
+```
+| provincia | Porcentaje |
+| --- | ---|
+|Guayas                        |12.01     |
+|Pichincha                     |9.50      |
+|Tungurahua                    |8.09      |
+|Azuay                         |7.14      |
+|El Oro                        |6.44      |
+|Manabi                        |5.48      |
+|Cotopaxi                      |5.00      |
+|Imbabura                      |4.54      |
+|Los Rios                      |4.31      |
+|Esmeraldas                    |3.69      |
+|Chimborazo                    |3.46      |
+|Loja                          |3.05      |
+|Napo                          |2.69      |
+|Orellana                      |2.60      |
+|Caniar                        |2.47      |
+|Santa  Elena                  |2.43      |
+|Carchi                        |2.43      |
+|Santo Domingo de los Tsachilas|2.40      |
+|Bovilar                       |2.37      |
+|Morona Santiago               |2.35      |
+|Zamora Chinchipe              |2.31      |
+|Pastaza                       |2.31      |
+|Sucumbios                     |2.26      |
+|Galapagos                     |0.68      |
+
+
+
 ### Análisis Ingreso Laboral
 Para  este análisis podemos darnos cuenta que no podemos usar el método  **.groupBy**, porque  las personas ingresan diferten datos  en su ingreso laboral,al realizar la operación constatamos lo antes mecionado, y obtemos el siguiente resultado:
 ```scala 
