@@ -149,24 +149,27 @@ provincia("Loja",2015)
 | --- | --- | --- |
 |     Loja|  56.78|  43.22|
 
+~~~
  Análisis del  % género en el año : 2015, y provincia de: LOJA
-
+~~~
 
 provincia("Loja",2016)
 
 |provincia|Hombres|Mujeres|
 | --- | --- | --- |
 |     Loja|  55.16|  44.84|
-+---------+-------+-------+
- Análisis del  % género en el año : 2016, y provincia de: LOJA
 
+~~~
+ Análisis del  % género en el año : 2016, y provincia de: LOJA
+~~~
 
 |provincia|Hombres|Mujeres|
 | --- | --- | --- |
 |     Loja|  55.53|  44.47|
 
-
+~~~
  Análisis del  % género en el año : 2017, y provincia de: LOJA
+~~~
 
 provincia("Pichincha",2018)
 
@@ -174,9 +177,9 @@ provincia("Pichincha",2018)
 | --- | --- | --- |
 |Pichincha|  55.90|  44.10|
 
-
+~~~
  Análisis del  % género en el año : 2018, y provincia de: PICHINCHA
-
+~~~
 
 ### Análisis Ingreso Laboral
 
