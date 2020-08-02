@@ -185,6 +185,19 @@ provincia("Pichincha",2018)
  Análisis del  % género en el año : 2018, y provincia de: PICHINCHA
 ~~~
 
+### 3. ¿ promedio de las edades en la provincia de Loja?
+
+Para responder de manera adecuada esta pregunta primero redondeamos el promedio de edades y luego convertimos a entero, y asi responde que la edad  promedio en Loja es: 43 años
+``` scala
+pro.filter($"provincia" === "Loja").agg(max("edad"), min("edad"), round(avg("edad"))as("edad Promedio")).select($"max(edad)",$"min(edad)",$"edad Promedio".cast("Integer")).show
+```
+_Solución expresada en una tabla_
+
+|max(edad)|min(edad)|edad Promedio|
+| --- | --- | ----|
+|98|15|43|
+
+
 ### Análisis Ingreso Laboral
 
 Para  este análisis podemos darnos cuenta que no podemos usar el método  **.groupBy**, porque  las personas ingresan diferten datos  en su ingreso laboral,al realizar la operación constatamos lo antes mecionado, y obtemos el siguiente resultado:
