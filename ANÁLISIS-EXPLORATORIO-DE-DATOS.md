@@ -244,6 +244,8 @@ Código: Notebook Una variable
 
 ### Análisis Ingreso Laboral
 
+Este fue unos  de los primeros análisis que generamos aunque no es del todo correcto, nos permitimos dejarlo ya que nos sirve como gateway hacia los **OutLiers**
+
 Para  este análisis podemos darnos cuenta que no podemos usar el método  **.groupBy**, porque  las personas ingresan diferten datos  en su ingreso laboral,al realizar la operación constatamos lo antes mecionado, y obtemos el siguiente resultado:
 ```scala 
 data.select("ingreso_laboral").distinct().count()
@@ -278,7 +280,11 @@ Range| Porcentaje
 ### Resultados por Zeppelin
 ![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/procentaje.png)
 
-## Anàlisis Multivariado
+### OutLiers
+
+
+
+# Anàlisis Multivariado
 ### Funciónes 
 ```scala
 def nivelInstruccion2(nInstrc:String, anio:Int)={
