@@ -2,7 +2,7 @@
 
 Con una simple traducciòn podemos darnos cuenta que se trata de grandes datos.
  
-Pero no es la cantidad de datos lo que es importante. Lo que importa con el Big Data es lo que las organizaciones hacen con los datos. Big Data se puede analizar para obtener ideas que conduzcan a mejores decisiones y movimientos de negocios estratégicos.
+"Pero no es la cantidad de datos lo que es importante. Lo que importa con el Big Data es lo que las organizaciones hacen con los datos. Big Data se puede analizar para obtener ideas que conduzcan a mejores decisiones y movimientos de negocios estratégicos."(Big Data: ¿En qué consiste?) 
 
 ![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/BIGDATA.png)
 
@@ -54,7 +54,7 @@ Apache Spark se compone de :
 
 ## ¿Qué es Catalyst?
 
-Spark SQL fue diseñado con un optimizador llamado Catalyst basado en la programación funcional de Scala. Sus dos propósitos principales son: primero, añadir nuevas técnicas de optimización para resolver algunos problemas con “big data” y segundo, permitir a los desarrolladores ampliar y personalizarnm las funciones del optimizador.
+"Spark SQL fue diseñado con un optimizador llamado Catalyst basado en la programación funcional de Scala. Sus dos propósitos principales son: primero, añadir nuevas técnicas de optimización para resolver algunos problemas con “big data” y segundo, permitir a los desarrolladores ampliar y personalizarnm las funciones del optimizador".(Spark SQL: Optimizador Catalyst)
 
 ### Fases
 
@@ -88,12 +88,4 @@ df.explain(extended = true)
 ![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/explain.png)
 
 
-***
 
-Bibliografía :
-
-1. Spark?, 0., 2020. Analytics10 | ¿Qué Es Apache Spark?. [online] Analytics10.com. Available at: <https://www.analytics10.com/que-es-apache-spark/> [Accessed 12 July 2020]. 
-
-2. PowerData, G., 2020. Big Data: ¿En Qué Consiste? Su Importancia, Desafíos Y Gobernabilidad. [online] Powerdata.es. Available at: <https://www.powerdata.es/big-data> [Accessed 17 July 2020]. 
-
-3. Catalyst, Riaza, 2020,Optimizador Catalyst de Spark SQL| ¿Que es Catalyst? [online] Bigeek.com Available at: <https://blog.bi-geek.com/spark-sql-optimizador-catalyst/> [Accessed 17 July 2020]. 
