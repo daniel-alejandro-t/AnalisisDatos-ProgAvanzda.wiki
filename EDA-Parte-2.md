@@ -124,13 +124,13 @@ Nos permite  trabajar con los datos únicos tanto de **provincia** y **sectoriza
 ~~~
 z.show(data3.stat.crosstab("provincia", "sectorizacion").orderBy("provincia_sectorizacion"))
 ~~~
-De la anterior consulta notamos el uso del **`.stat.crosstab`**, y además **`.show`** que nos permite hacer visualizaciones del _dataframe_ que le pasemos omo parametro.
+De la anterior consulta notamos el uso del **`.stat.crosstab`**, y además **`.show`** que nos permite hacer visualizaciones del _dataframe_ que le pasemos como parametro.
 
 ![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/crostab.png)
 
 ## Pivot
 
-En la siguiente porción de código  vemos el uso del **`pivot`**, y es muy diferente del **`crosstab`** ya que solo admite un argumento y funciona con los tipos de datos  **datRelational**
+En la siguiente porción de código  vemos el uso del **`pivot`**, y es muy diferente del **`crosstab`** ya que solo admite un argumento y funciona con los tipos de datos  **dataRelational**
 
 ```scala
 val avgSalGenero =data3.groupBy("rama_actividad").pivot("genero").agg(mean("ingreso_laboral"),max("ingreso_laboral"))
