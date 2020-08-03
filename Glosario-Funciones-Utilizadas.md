@@ -1,4 +1,4 @@
-###Mostramos un listado  de acciones y transformaciones que se usaron en este proyecto con una breve descripción
+###  Mostramos un listado  de acciones y transformaciones que se usaron en este proyecto con una breve descripción
 
 1. min ._ devuelve el elemento más pequeño de una columna númerica
 2. max ._devuelve el elemento más grande de una columna númerica
@@ -31,15 +31,14 @@
 29. distinct._ retona los valores únicos de una columna
 30. drop._ eliminar columnas
 31. avg._ devuelve promedio de una columna númericq
-32. stat.crosstab._ 
-33. pivot.- 
+32. stat.crosstab._ muestra los datos únicos como columnas en funciòn a otra columna , recibe varios parametros
+33. pivot._ muestra los datos únicos como columnas en funciòn a otra columna, recibe un solo parametro.
 34. stat.approxQuantile._ retorna los cuartiles
 35. explain(extended = true)._ explica el optimizador catalyst
 36. stddev._ desviación estándar
-37. mean 
-38. first
-39. between
-40. getClass._ devuelve el tipo de dato Ejemplo:
+37. mean._ devuelve el promedio de la columna
+38. first._ toma la primer fila
+39. getClass._ devuelve el tipo de dato Ejemplo:
 
 ```scala
 data3.stat.crosstab("provincia", "genero").getClass
