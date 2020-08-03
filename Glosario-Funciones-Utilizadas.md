@@ -40,10 +40,11 @@ Mostramos un listado  de acciones y transformaciones que se usaron en este proye
 38. first
 39. between
 40. getClass._ devuelve el tipo de dato Ejemplo:
-~~~
+
+```scala
 data3.stat.crosstab("provincia", "genero").getClass
 res1: Class[_ <: org.apache.spark.sql.DataFrame] = class org.apache.spark.sql.Dataset
+```
 
-~~~
 
 
