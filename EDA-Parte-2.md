@@ -3,15 +3,12 @@
 
 Los valores atípicos (outilers en inglés) son aquellos puntos que están mas allá del límite inferior o superior.
 
-"Puedes ver como crear gráficos de tipo BoxPlot con Atlas SBI en nuestro artículo del KBase Representación de cuartiles con BoxPlot, en este artículo explicamos los pasos necesarios tanto para calcular los cuartiles con instrucciones SQL, como los pasos necesarios para construir el gráfico". (Montes, 2020)
-
-
 Definiciones Previas
 
-Primer cuartil: el 25% de los valores son menores o igual a este valor (punto 2 en el gráfico anterior).
+"Primer cuartil: el 25% de los valores son menores o igual a este valor (punto 2 en el gráfico anterior).
 Mediana o Segundo Cuartil: Divide en dos partes iguales la distribución. De forma que  el 50% de los valores son menores o igual a este valor (punto 3 en el gráfico siguiente).
 Tercer cuartil: el 75% de los valores son menores o igual a este valor (punto 4 en el gráfico siguiente).
-Rango Intercuartílico (RIC): Diferencia entre el valor del tercer cuartil y el primer cuartil.
+Rango Intercuartílico (RIC): Diferencia entre el valor del tercer cuartil y el primer cuartil."(Montes, 2020)
 
 Proceso
 1. Para no abrazar errores, lo primero que debemos hacer y filtrar los datos nulos
@@ -25,6 +22,23 @@ Proceso
 ```scala
 val data2= df.drop("id_persona").select($"ingreso_laboral").filter("ingreso_laboral is NOT  NULL")
 data2.summary().show
+```
+Podemos apreciar  **`summary`** (resumen en español),nos brinda datos númericos significativos como los cuartiles, minimo, máximo, total de filas, promedio y desviación estándar del dataframe
+
+
+|summary|   ingreso_laboral|
+| :---: | :---: |
+|  count|            504742|
+|   mean|487.10984027483346|
+| stddev| 767.7250086176327|
+|    min|                 0|
+|    25%|               170|
+|    50%|               370|
+|    75%|               588|
+|    max|            146030|
+
+
+```scala
 val inilimit =0
 val finlimit = 146030
 val outliers = data2.stat.approxQuantile("ingreso_laboral",Array(0.25,0.75),0.00)
@@ -33,6 +47,9 @@ val avg= data2.select(mean("ingreso_laboral")).first()(0).asInstanceOf[Double]
 val li = dest - 3 * avg
 val ls = dest + 3 * avg
 ```
+
+
+
 ~~~
 val newslimits = data2.filter(expr("ingreso_laboral") <= ls)
 newslimits.toDF.summary().show
