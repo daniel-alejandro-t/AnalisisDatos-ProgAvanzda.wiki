@@ -322,6 +322,21 @@ while(minCounter <  maxValue){
 println("imprimir valores por rangos")
 cantValoresEndDifRangos.foreach(println)
 ```
+~~~
+val newslimits = data2.filter(expr("ingreso_laboral") <= ls)
+newslimits.toDF.summary().show
 
+~~~
+
+|summary|  ingreso_laboral|
+| --- | --- |
+|  count|           497044|
+|   mean|435.3529385728426|
+| stddev|378.2715590246983|
+|    min|                0|
+|    25%|              165|
+|    50%|              360|
+|    75%|              564|
+|    max|             2229|
 
 
