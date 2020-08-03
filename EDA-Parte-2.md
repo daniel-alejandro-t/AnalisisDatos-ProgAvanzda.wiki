@@ -15,8 +15,8 @@ Rango Intercuartílico (RIC): Diferencia entre el valor del tercer cuartil y el 
 
 Proceso
 1.Para no abrazar errores, lo primero que debemos hacer y filtrar los datos nulos
-2.Calcular los cuartiles con  *`stat.approxQuantile`* 
-3.Calcular la desviación estándar y el promedio con: *`stddev`* y *`mean`* 
+2.Calcular los cuartiles con  **`stat.approxQuantile`** 
+3.Calcular la desviación estándar y el promedio con: **`stddev`* y **`mean`** 
 4.Calcular limite superior e inferior
 5.Calculo de IQR; es decir el rango intercuartil
 6.presentar los datos considerados como valores admisibles
@@ -51,7 +51,7 @@ newslimits.toDF.summary().show
 
 # Análisis Multivariado
 
-Con el fin de  poder  tener datos especificos sin reescribir código creamos algunas funciones, como por ejemplo `*nivelInstruccion2*`, la que recibe dos parametros el nivel de instrucción y el año.
+Con el fin de  poder  tener datos especificos sin reescribir código creamos algunas funciones, como por ejemplo **`nivelInstruccion2`**, la que recibe dos parametros el nivel de instrucción y el año.
 
 ### Funciónes 
 ```scala
@@ -75,7 +75,8 @@ def nivelInstruccion2(nInstrc:String, anio:Int)={
     hom2.join( muj2 , "nivel_de_instruccion").select($"nivel_de_instruccion",$"Hombres" ,$"Mujeres" ,$"SueldoPromedioHombres" ,$"SueldoPromedioMujeres" ,$"SueldoMaxHombres" ,$"SueldoMaxMujeres").show     
 }  
 ```
-Resultado de la funcion denomina nivelInstruccion2
+Resultado:
+
 ```scala
 nivelInstruccion2("10 - Post-grado",2019)
 ```
