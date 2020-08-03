@@ -130,7 +130,8 @@ De la anterior consulta notamos el uso del **`.stat.crosstab`**, y además **`.s
 
 ## Pivot
 
-En la siguiente porción de código  vemos el uso del **`pivot`**, y es muy diferente del **`crosstab`** ya que solo admite un argumento y funciona con los tipos de datos  **dataRelational**
+En la siguiente porción de código  vemos el uso del **`pivot`**, y es muy diferente del **`crosstab`** ya que solo admite un argumento y funciona con los tipos de datos  **RelationalGroupedDataset**, y **`pivot`** los genera por esto nos servimos de **`agg`** para agreagar las columnas que nesecitemos en nuestro caso el promedio del ingreso laboral y otras columnas mas, y al realizar esto creamos un dataframe
+
 
 ```scala
 val avgSalGenero =data3.groupBy("rama_actividad").pivot("genero").agg(mean("ingreso_laboral"),max("ingreso_laboral"))
@@ -141,4 +142,5 @@ val resultado = avgSalGenero.withColumnRenamed("1 - Hombre_avg(CAST(ingreso_labo
 .withColumnRenamed("2 - Mujer_max(ingreso_laboral)","SueldoMaxMujer")
 z.show(resultado)
 ``` 
-Notebook CorssTabPivot
+
+Notebook _CorssTabPivot_
