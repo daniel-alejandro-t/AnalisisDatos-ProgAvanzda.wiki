@@ -1,5 +1,15 @@
 # KNN k- Nearest Neighbor
 
+
+K-means es un algoritmo de clasificación no supervisada (clusterización) que agrupa objetos en k grupos basándose en sus características. El agrupamiento se realiza minimizando la suma de distancias entre cada objeto y el centroide de su grupo o cluster. Se suele usar la distancia cuadrática.
+
+El algoritmo consta de tres pasos:
+
+1. Inicialización: una vez escogido el número de grupos, k, se establecen k centroides en el espacio de los datos, por ejemplo, escogiéndolos aleatoriamente.
+2. Asignación objetos a los centroides: cada objeto de los datos es asignado a su centroide más cercano.
+3. Actualización centroides: se actualiza la posición del centroide de cada grupo tomando como nuevo centroide la posición del promedio de los objetos pertenecientes a dicho grupo.("kmeans", 2020)
+
+
 Ejemplo en el que me base ("Aplicando KMeans en el análisis de datos - KMeans con Zeppelin y Spark - zylk", 2020)
 
 Importación de librerías necesarias para hacer uso del modelo declasificación knn
