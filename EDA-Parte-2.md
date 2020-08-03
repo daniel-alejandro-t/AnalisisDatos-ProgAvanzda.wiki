@@ -86,6 +86,35 @@ nivel_de_instruccion | Hombres | Mujeres | SueldoPromedioHombres | SueldoPromedi
 --| --| --| --| --| --| --  
 10 - Post-grado | 48.82 | 51.18 | 1,805.20 | 1,485.12 | 20000 | 25300 
 
+De manera similar realizamos **`nivelInstruccion3`** y **`nivelInstruccion4`**, que se encuentran en el notebook _Avances3Variable.zpln_
+```scala
+nivelInstruccion3(2019)
+```
+
+|nivel_de_instruccion          |Hombres|Mujeres|SueldoPromedioHombres|SueldoPromedioMujeres|SueldoMaxHombres|SueldoMaxMujeres|
+|  --- |  --- |  --- |  --- |  --- |  --- |  ---  |
+|09 - Superior Universitario   |8.73   |9.20   |896.76               |743.78               |999             |999             |
+|08 - Superior no universitario|1.23   |0.99   |794.83               |580.16               |998             |990             |
+|05 - Educación Básica         |2.79   |1.47   |278.24               |217.42               |97              |990             |
+|10 - Post-grado               |0.93   |0.98   |1,805.20             |1,485.12             |999             |997             |
+|02 - Centro de alfabetización |0.18   |0.28   |193.78               |146.69               |91              |97              |
+|01 - Ninguno                  |1.69   |2.01   |210.38               |132.46               |992             |990             |
+|04 - Primaria                 |18.09  |13.06  |358.28               |232.91               |998             |990             |
+|07 - Educación  Media         |7.35   |4.34   |353.64               |287.94               |995             |988             |
+|06 - Secundaria               |15.64  |11.04  |534.70               |371.82               |998             |999             |
+
+
+```scala
+nivelInstruccion4("Loja","10 - Post-grado",2019)
+```
+
+|provincia|nivel_de_instruccion|Hombres|Mujeres|SueldoPromedioHombres|SueldoPromedioMujeres|SueldoMaxHombres|SueldoMaxMujeres|
+|  --- |  --- |  --- |  --- |  --- |  --- |  --- |  --- |  --- |
+|     Loja|     10 - Post-grado|  46.34|  53.66|             1,645.11|             1,190.36|             800|             996|
+
+
+
+
 ### KNN k- Nearest Neighbor
 Importación de librerías necesarias para hacer uso del modelo declasificación knn
 ```scala
