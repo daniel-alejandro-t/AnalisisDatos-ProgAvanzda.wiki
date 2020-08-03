@@ -14,8 +14,8 @@
 12. withColum ._ seleccionar columnas
 13. withColumnRenamed ._ como su nombre lo dice renombrar columnas
 14. as._ renomar columnas
-15.select ._ selecionar columnas que se desean mostrar
-16.orderBy ._ orden las filas segun un parametro especifico
+15. select ._ selecionar columnas que se desean mostrar
+16. orderBy ._ orden las filas segun un parametro especifico
 17. printSchema ._ muestra los tipos de datos del esquema que tiene el dataframe
 18. show ._ mostrar un redultado
 19. schema.last.name ._ seleccionar el nombre de la última columna 
