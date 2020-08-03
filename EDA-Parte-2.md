@@ -118,6 +118,7 @@ nivelInstruccion4("Loja","10 - Post-grado",2019)
 
 Ya que estamos tratando con mas de dos variables, y resulta un poco extensas las funciones, tenemos estas dos funciones **`.stat.crosstab`** y **`pivot`**, que nos permiten simplificar o disminuir la cantidad de código para responder una pregunta por ejemplo:
 
+## CorssTab
 Nos permite  trabajar con los datos únicos tanto de **provincia** y **sectorizacion** y presentar la frecuencia respecto de los mismos
 
 ~~~
@@ -127,5 +128,17 @@ De la anterior consulta notamos el uso del **`.stat.crosstab`**, y además **`.s
 
 ![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/crostab.png)
 
+## Pivot
 
+En la siguiente porción de código  vemos el uso del **`pivot`**, y es muy diferente del **`crosstab`** ya que solo admite un argumento y funciona con los tipos de datos  **datRelational**
+
+```scala
+val avgSalGenero =data3.groupBy("rama_actividad").pivot("genero").agg(mean("ingreso_laboral"),max("ingreso_laboral"))
+.orderBy($"rama_actividad")
+val resultado = avgSalGenero.withColumnRenamed("1 - Hombre_avg(CAST(ingreso_laboral AS DOUBLE))","Hombres").withColumn("Hombres", format_number('Hombres,2))
+.withColumnRenamed("2 - Mujer_avg(CAST(ingreso_laboral AS DOUBLE))","Mujeres").withColumn("Mujeres", format_number('Mujeres,2))
+.withColumnRenamed("1 - Hombre_max(ingreso_laboral)","SueldoMaxHombre")
+.withColumnRenamed("2 - Mujer_max(ingreso_laboral)","SueldoMaxMujer")
+z.show(resultado)
+``` 
 Notebook CorssTabPivot
