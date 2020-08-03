@@ -281,7 +281,7 @@ Range| Porcentaje
 ![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/procentaje.png)
 
 ### OutLiers
-**¿ Qué son outliers? **
+**¿ Qué son outliers?**
 
 Los valores atípicos (outilers en inglés) son aquellos puntos que están mas allá del límite inferior o superior.
 
@@ -295,37 +295,29 @@ Mediana o Segundo Cuartil: Divide en dos partes iguales la distribución. De for
 Tercer cuartil: el 75% de los valores son menores o igual a este valor (punto 4 en el gráfico siguiente).
 Rango Intercuartílico (RIC): Diferencia entre el valor del tercer cuartil y el primer cuartil.
 
+Proceso
+1.Para no abrazar errores, lo primero que debemos hacer y filtrar los datos nulos
+2.Calcular los cuartiles con  `stat.approxQuantile` 
+3.Calcular la desviación estándar y el promedio con: `stddev` y `mean` 
+4.Calcular limite superior e inferior
+5.Calculo de IQR; es decir el rango intercuartil
+6.presentar los datos considerados como valores admisibles
+
+
 ```scala
 val data2= df.drop("id_persona").select($"ingreso_laboral").filter("ingreso_laboral is NOT  NULL")
 data2.summary().show
 val inilimit =0
 val finlimit = 146030
-val outliers = data2.stat.approxQuantile("ingreso_laboral",Array(0.25,0.5,0.75,1),0.00)
+val outliers = data2.stat.approxQuantile("ingreso_laboral",Array(0.25,0.75),0.00)
 val dest= data2.select(stddev("ingreso_laboral")).first()(0).asInstanceOf[Double]
 val avg= data2.select(mean("ingreso_laboral")).first()(0).asInstanceOf[Double]
 val li = dest - 3 * avg
 val ls = dest + 3 * avg
-val  cantValoresEndDifRangos = scala.collection.mutable.ListBuffer[Long]()
-val minValue = 0.0
-val maxValue = 146030
-val bins = 5.0
-val range = (maxValue -minValue )/ bins
-var minCounter= minValue
-var maxCounter= range
-while(minCounter <  maxValue){
-    val valoresEnRango = dfIngresoLaboral.where($"ingreso_laboral".between(minCounter,maxCounter))
-    cantValoresEndDifRangos.+=(valoresEnRango.count())
-    minCounter = maxCounter
-    maxCounter = maxCounter +  range
-    
-}
-println("imprimir valores por rangos")
-cantValoresEndDifRangos.foreach(println)
 ```
 ~~~
 val newslimits = data2.filter(expr("ingreso_laboral") <= ls)
 newslimits.toDF.summary().show
-
 ~~~
 
 |summary|  ingreso_laboral|
