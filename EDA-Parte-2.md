@@ -14,12 +14,12 @@ Tercer cuartil: el 75% de los valores son menores o igual a este valor (punto 4 
 Rango Intercuartílico (RIC): Diferencia entre el valor del tercer cuartil y el primer cuartil.
 
 Proceso
-1.Para no abrazar errores, lo primero que debemos hacer y filtrar los datos nulos
-2.Calcular los cuartiles con  **`stat.approxQuantile`** 
-3.Calcular la desviación estándar y el promedio con: **`stddev`* y **`mean`** 
-4.Calcular limite superior e inferior
-5.Calculo de IQR; es decir el rango intercuartil
-6.presentar los datos considerados como valores admisibles
+1. Para no abrazar errores, lo primero que debemos hacer y filtrar los datos nulos
+2. Calcular los cuartiles con  **`stat.approxQuantile`** 
+3. Calcular la desviación estándar y el promedio con: **`stddev`** y **`mean`** 
+4. Calcular limite superior e inferior
+5. Calculo de IQR; es decir el rango intercuartil
+6. Presentar los datos considerados como valores admisibles
 
 
 ```scala
@@ -48,6 +48,8 @@ newslimits.toDF.summary().show
 |    50%|              360|
 |    75%|              564|
 |    max|             2229|
+
+De la misma manera calculamos los valores átipicos de la variable **factor_expansión**, y lo podemos encontrar en el notebook Outliers Fato de Expansión
 
 # Análisis Multivariado
 
