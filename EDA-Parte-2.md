@@ -22,6 +22,13 @@ Proceso
 ```scala
 val data2= df.drop("id_persona").select($"ingreso_laboral").filter("ingreso_laboral is NOT  NULL")
 data2.summary().show
+val inilimit =0
+val finlimit = 146030
+val outliers = data2.stat.approxQuantile("ingreso_laboral",Array(0.25,0.75),0.00)
+val dest= data2.select(stddev("ingreso_laboral")).first()(0).asInstanceOf[Double]
+val avg= data2.select(mean("ingreso_laboral")).first()(0).asInstanceOf[Double]
+val li = dest - 3 * avg
+val ls = dest + 3 * avg
 ```
 Podemos apreciar  **`summary`** (resumen en español),nos brinda datos númericos significativos como los cuartiles, minimo, máximo, total de filas, promedio y desviación estándar del dataframe
 
@@ -37,18 +44,7 @@ Podemos apreciar  **`summary`** (resumen en español),nos brinda datos númerico
 |    75%|               588|
 |    max|            146030|
 
-
-```scala
-val inilimit =0
-val finlimit = 146030
-val outliers = data2.stat.approxQuantile("ingreso_laboral",Array(0.25,0.75),0.00)
-val dest= data2.select(stddev("ingreso_laboral")).first()(0).asInstanceOf[Double]
-val avg= data2.select(mean("ingreso_laboral")).first()(0).asInstanceOf[Double]
-val li = dest - 3 * avg
-val ls = dest + 3 * avg
-```
-
-
+Luego filtramos en base al limite superior _ls_ e invocamos summary
 
 ~~~
 val newslimits = data2.filter(expr("ingreso_laboral") <= ls)
