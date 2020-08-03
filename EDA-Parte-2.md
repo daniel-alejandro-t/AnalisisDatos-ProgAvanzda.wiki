@@ -53,6 +53,8 @@ De la misma manera calculamos los valores átipicos de la variable **factor_expa
 
 # Análisis Multivariado
 
+Lo denominamos multivariado por trabajamos con variabas columnas como  **género**, **ingreso_laboral**, **nivel de instrucción** ,entre otras.
+
 Con el fin de  poder  tener datos especificos sin reescribir código creamos algunas funciones, como por ejemplo **`nivelInstruccion2`**, la que recibe dos parametros el nivel de instrucción y el año.
 
 ### Funciónes 
@@ -112,48 +114,18 @@ nivelInstruccion4("Loja","10 - Post-grado",2019)
 |  --- |  --- |  --- |  --- |  --- |  --- |  --- |  --- | 
 |     Loja|     10 - Post-grado|  46.34|  53.66|  1,645.11|  1,190.36|  800| 996|
 
-#CrossTab y Pivot
+# CrossTab y Pivot
 
-# KNN k- Nearest Neighbor
-Importación de librerías necesarias para hacer uso del modelo declasificación knn
-```scala
-import org.apache.spark._
-import org.apache.spark.sql.SQLContext
-import org.apache.spark.sql.types._
-import org.apache.spark.sql.functions._
-import org.apache.spark.sql._
-import org.apache.spark.ml.feature.VectorAssembler
-import org.apache.spark.ml.clustering.KMeans
-import org.apache.spark.mllib.linalg.Vectors
-```
-Para trabajar con el data frame no se necetia el *header*, ya que genera error cuando lo mantenemos, así que debemos eliminarlo
-```scala
-val header = df.first()
-val dfh = df.filter(_!=header)
-val nuevoDF=  dfh.filter('anio === 2019).select($"id_Persona",$"edad",$"ingreso_laboral")
-val finalDF = nuevoDF.filter("ingreso_laboral is not null").filter( $"edad" >18 )
-```
-Además filtramos los nulos, las personas mayores a 18 años y solo queremos una porción del volumen de datos asi  que tambien filtramos por el año 2019
+Ya que estamos tratando con mas de dos variables, y resulta un poco extensas las funciones, tenemos estas dos funciones **`.stat.crosstab`** y **`pivot`**, que nos permiten simplificar o disminuir la cantidad de código para responder una pregunta por ejemplo:
 
-Ahora empezamos realmente a trabajar los datos ya que construimos un **Array** con las caracteristicas para calcular la distancia euclidiana, y nombramos a esa variable *featureCols*, luego  creamos una estructura **VectorAssembler** y seteamos las columnas, con el fin de tranformar el data frame en la estructura para  realizar la clasificación 
-```scala
-val featureCols = Array("edad","ingreso_laboral")
-val assembler = new VectorAssembler().setInputCols(featureCols).setOutputCol("features")
-val df2 = assembler.transform(finalDF)
-```
+Nos permite  trabajar con los datos únicos tanto de **provincia** y **sectorizacion** y presentar la frecuencia respecto de los mismos
 
-```scala
-val Array(trainingData, testData) = df2.randomSplit(Array(0.3,0.6))
-```
-```scala
-val kmeans = new KMeans().setK(6).setFeaturesCol("features").setPredictionCol("prediction")
-val model = kmeans.fit(df2)
-val categories = model.transform(testData)
-```
+~~~
+z.show(data3.stat.crosstab("provincia", "sectorizacion").orderBy("provincia_sectorizacion"))
+~~~
+De la anterior consulta notamos el uso del **`.stat.crosstab`**, y además **`.show`** que nos permite hacer visualizaciones del _dataframe_ que le pasemos omo parametro.
 
-![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/KNN.png)
+![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/crostab.png)
 
 
-
-
-
+Notebook CorssTabPivot
