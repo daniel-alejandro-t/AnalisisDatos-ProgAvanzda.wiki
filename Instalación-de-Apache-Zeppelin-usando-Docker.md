@@ -53,9 +53,6 @@ En un terminal ejecutamos nuestro explorador de archivos como super usuario, com
  
 ![](https://raw.githubusercontent.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/master/wiki/imagenes/InstalacionZeppelinConDocker/5-SudoNautilus.png)
 
-> Advertencia:
-![](https://raw.githubusercontent.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/master/wiki/imagenes/InstalacionZeppelinConDocker/6-CuidadoSudo.jpg)
-
 Proceda a copiar los datasets a la ruta volumes/datasets/_data y cierre el explorador.
 
 ## Instalando e inicializando nuestro contenedor con Apache Zeppelin y el volumen 'datasets'
