@@ -1,4 +1,7 @@
 # KNN k- Nearest Neighbor
+
+Ejemplo en el que me base ("Aplicando KMeans en el análisis de datos - KMeans con Zeppelin y Spark - zylk", 2020)
+
 Importación de librerías necesarias para hacer uso del modelo declasificación knn
 ```scala
 import org.apache.spark._
@@ -20,6 +23,12 @@ val finalDF = nuevoDF.filter("ingreso_laboral is not null").filter( $"edad" >18 
 Además filtramos los nulos, las personas mayores a 18 años y solo queremos una porción del volumen de datos asi  que tambien filtramos por el año 2019
 
 Ahora empezamos realmente a trabajar los datos ya que construimos un **Array** con las caracteristicas para calcular la distancia euclidiana, y nombramos a esa variable *featureCols*, luego  creamos una estructura **VectorAssembler** y seteamos las columnas, con el fin de tranformar el data frame en la estructura para  realizar la clasificación 
+
+
+"**`VectorAssembler`** es un transformador que combina una lista dada de columnas en una sola columna vectorial. Es útil para combinar características sin procesar y características generadas por diferentes transformadores de características en un solo vector de características, con el fin de entrenar modelos ML como la regresión logística y los árboles de decisión. VectorAssembler acepta los siguientes tipos de columnas de entrada: todos los tipos numéricos, tipo booleano y tipo vectorial. En cada fila, los valores de las columnas de entrada se concatenarán en un vector en el orden especificado."("Extracting, transforming and selecting features - spark.ml - Spark 1.6.1 Documentation", 2020)
+
+
+
 ```scala
 val featureCols = Array("edad","ingreso_laboral")
 val assembler = new VectorAssembler().setInputCols(featureCols).setOutputCol("features")
