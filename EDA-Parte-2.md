@@ -91,7 +91,7 @@ De manera similar realizamos **`nivelInstruccion3`** y **`nivelInstruccion4`**, 
 nivelInstruccion3(2019)
 ```
 
-|nivel_de_instruccion          |Hombres|Mujeres|SueldoPromedioHombres|SueldoPromedioMujeres|SueldoMaxHombres|SueldoMaxMujeres|
+|nivel_de_instruccion    |Hombres|Mujeres|SueldoPromedioHombres|SueldoPromedioMujeres|SueldoMaxHombres|SueldoMaxMujeres|
 |  --- |  --- |  --- |  --- |  --- |  --- |  ---  |
 |09 - Superior Universitario   |8.73   |9.20   |896.76               |743.78               |999             |999             |
 |08 - Superior no universitario|1.23   |0.99   |794.83               |580.16               |998             |990             |
@@ -109,13 +109,12 @@ nivelInstruccion4("Loja","10 - Post-grado",2019)
 ```
 
 |provincia|nivel_de_instruccion|Hombres|Mujeres|SueldoPromedioHombres|SueldoPromedioMujeres|SueldoMaxHombres|SueldoMaxMujeres|
-|  --- |  --- |  --- |  --- |  --- |  --- |  --- |  --- |  --- |
-|     Loja|     10 - Post-grado|  46.34|  53.66|             1,645.11|             1,190.36|             800|             996|
+|  --- |  --- |  --- |  --- |  --- |  --- |  --- |  --- | 
+|     Loja|     10 - Post-grado|  46.34|  53.66|  1,645.11|  1,190.36|  800| 996|
 
+#CrossTab y Pivot
 
-
-
-### KNN k- Nearest Neighbor
+# KNN k- Nearest Neighbor
 Importación de librerías necesarias para hacer uso del modelo declasificación knn
 ```scala
 import org.apache.spark._
