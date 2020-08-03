@@ -53,7 +53,7 @@ En un terminal ejecutamos nuestro explorador de archivos como super usuario, com
  
 ![](https://raw.githubusercontent.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/master/wiki/imagenes/InstalacionZeppelinConDocker/5-SudoNautilus.png)
 
-> Advertencia: Ejecutar como super usuario un explorador de archivos puede ser peligroso para el usuario novel
+> Advertencia:
 ![](https://raw.githubusercontent.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/master/wiki/imagenes/InstalacionZeppelinConDocker/6-CuidadoSudo.jpg)
 
 Proceda a copiar los datasets a la ruta volumes/datasets/_data y cierre el explorador.
