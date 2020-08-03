@@ -155,5 +155,28 @@ val resultado = avgSalGenero.withColumnRenamed("1 - Hombre_avg(CAST(ingreso_labo
 .withColumnRenamed("2 - Mujer_max(ingreso_laboral)","SueldoMaxMujer")
 z.show(resultado)
 ``` 
-
 Notebook _CorssTabPivot_
+
+
+|rama_actividad  |Hombres |SueldoMaxHombre|Mujeres |SueldoMaxMujer|
+| --- | --- | --- | --- | --- |
+|null   |63.88   |970            |31.26   |954           |
+|Agricultura, ganadería caza y silvicultura y pesca  |301.46  |999            |177.15  |998           |
+| Explotación de minas y canteras                     |924.98  |998            |801.59  |997           |
+| Industrias manufactureras                           |544.63  |999            |361.10  |999           |
+| Suministros de electricidad, gas, aire acondicionado|1,145.91|998            |746.80  |990           |
+| Distribución de agua, alcantarillado                |699.80  |998            |727.03  |995           |
+| Construcción                                        |449.02  |999            |865.75  |999           |
+| Comercio, reparación vehículos                      |584.75  |999            |366.05  |999           |
+| Transporte y almacenamiento                         |502.47  |998            |543.60  |997           |
+| Actividades de alojamiento y servicios de comida    |539.17  |999            |354.65  |998           |
+| Información y comunicación                          |805.92  |998            |500.95  |996           |
+| Actividades financieras y de seguros                |1,054.58|999            |879.84  |997           |
+| Actividades inmobiliarias                           |808.38  |992            |657.58  |990           |
+| Actividades profesionales, científicas y técnicas   |786.40  |995            |605.10  |995           |
+| Actividades y servicios administrativos y de apoyo  |561.86  |998            |353.06  |995           |
+| Administración pública, defensa y seguridad social  |1,092.45|999            |1,011.21|999           |
+| Enseñanza                                           |943.01  |999            |841.54  |999           |
+| Actividades, servicios sociales y de salud          |1,130.80|999            |804.25  |999           |
+| Artes, entretenimiento y recreación                 |540.08  |998            |511.05  |990           |
+| Otras actividades de servicios                      |404.96  |998            |235.26  |998           |
