@@ -1,3 +1,16 @@
+# JOIN
+En nuestro proyecto en la funciones ya hemos utilizado algunas veces join para unir dataframes pero  en el siguiente cargamos un csv extra para los cantones
+
+Integración de las columnas nombreCanton y nombreProvincia, gracias al uso de la operación join y pasado como segundo parametro una Secuencia de provincia y canton,así evitamos redundancia de dos columnas con el nombre provincia
+
+```scala
+val cantones = codigos.select('canton,'nombreCanton)
+val provincias = codigos.select('provincia,'nombreProvincia)
+val nuevoDF=df.join(codigos,Seq("canton","provincia"))
+``` 
+Resultado Join:
+![](https://github.com/daniel-alejandro-t/AnalisisDatos-ProgAvanzda/blob/master/wiki/imagenes/cantonesss.png)
+
 # KNN k- Nearest Neighbor
 
 
@@ -37,14 +50,14 @@ Ahora empezamos realmente a trabajar los datos ya que construimos un **Array** c
 
 "**`VectorAssembler`** es un transformador que combina una lista dada de columnas en una sola columna vectorial. Es útil para combinar características sin procesar y características generadas por diferentes transformadores de características en un solo vector de características, con el fin de entrenar modelos ML como la regresión logística y los árboles de decisión. VectorAssembler acepta los siguientes tipos de columnas de entrada: todos los tipos numéricos, tipo booleano y tipo vectorial. En cada fila, los valores de las columnas de entrada se concatenarán en un vector en el orden especificado."("Extracting, transforming and selecting features - spark.ml - Spark 1.6.1 Documentation", 2020)
 
-
+Para KMeans las features tienen que ser numéricas (ya que opera con el concepto de distancia, la agrupación la hace en base a la proximidad de los puntos)
 
 ```scala
 val featureCols = Array("edad","ingreso_laboral")
 val assembler = new VectorAssembler().setInputCols(featureCols).setOutputCol("features")
 val df2 = assembler.transform(finalDF)
 ```
-
+Indicamos que % de los datos se van a usar para entrenar y que % se va a usar par hacer el test en este caso 30/60
 ```scala
 val Array(trainingData, testData) = df2.randomSplit(Array(0.3,0.6))
 ```
